@@ -1,0 +1,122 @@
+.banner {
+  position: relative;
+  background-color: #ede3d4;
+  padding: 70px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.content {
+  max-width: 640px;
+  margin: 0 auto;
+  z-index: 2;
+  position: relative;
+}
+
+h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #3e2f20;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #6b5e4d;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inputWrap {
+  background-color: #fff;
+  border-radius: 40px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+  border: 1px solid #d7cbbf;
+  transition: 0.2s ease;
+}
+
+.inputWrap:focus-within {
+  border-color: #c48a3a;
+  box-shadow: 0 0 0 2px rgba(196, 138, 58, 0.2);
+}
+
+.inputWrap i {
+  color: #c48a3a;
+  font-size: 1rem;
+}
+
+.input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+/* Button */
+.button {
+  background-color: #3e2f20;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 10px 26px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button:hover {
+  background-color: #c48a3a;
+  transform: translateY(-2px);
+}
+
+/* Coffee beans images */
+.beansLeft,
+.beansRight {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+.beansLeft {
+  left: 0;
+}
+
+.beansRight {
+  right: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form {
+    flex-direction: column;
+  }
+
+  .inputWrap {
+    width: 100%;
+  }
+
+  .button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,160 @@
+.wrap {
+  width: 620px;
+  max-width: 100%;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0 14px;
+  color: #111827;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  /* khoảng cách giữa các block chính */
+}
+
+.field label{
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.label {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  /* khoảng cách label -> input */
+  text-align: left !important;
+  display: block !important;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 4px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+}
+
+.inputDisabled {
+  color: #333;
+  cursor: not-allowed;
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.colDate {
+  flex: 0 0 32%;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.colShift {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.btnGhost,
+.btnPrimary {
+  min-width: 110px;
+  font-size: 15px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Nút Hủy */
+.btnGhost {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #555;
+}
+
+.btnGhost:hover {
+  background: #f7f7f7;
+  border-color: #bbb;
+  color: #222;
+  transform: translateY(-1px);
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* Nút Lưu */
+.btnPrimary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #1f75fe, #4dabf7);
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+}
+
+.btnDelete {
+  background: linear-gradient(135deg, rgb(255, 95, 109), rgb(214, 48, 49));
+}
+
+.optionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optionAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reactSelect {
+  font-size: 15px;
+}

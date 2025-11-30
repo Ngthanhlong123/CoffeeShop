@@ -1,0 +1,197 @@
+.section {
+  background-color: #fff4e6;
+  padding: 80px 20px;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  position: relative;
+}
+
+.section::before{
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: url("/img/leftSection2.png") center/cover no-repeat;
+  top: 0;
+  right: 0;
+}
+
+.section::after{
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: url("/img/rightSection2.png") center/cover no-repeat;
+  bottom: 0;
+  left: 0;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* --- Box trái: Carousel --- */
+.leftBox {
+  flex: 1;
+  min-width: 350px;
+  position: relative;
+  border-bottom-left-radius: 72px;
+  border-bottom-right-radius: 8px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 72px;
+  box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+  overflow: hidden;
+}
+
+.swiper {
+  width: 100%;
+  height: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.swiper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swiper-pagination-bullet {
+  background: #fff;
+  opacity: 0.7;
+}
+
+.swiper-pagination-bullet-active {
+  background: #d0a06f;
+}
+
+/* --- Box phải: Giới thiệu với nền trong suốt --- */
+.rightBox {
+  flex: 1.2;
+  min-width: 380px;
+  position: relative;
+}
+
+.innerBox {
+  background: rgba(255, 255, 255, 0.7); /* trắng trong suốt */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  color: #2b2b2b;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.innerBox:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3e2c1c;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #b38a64;
+  margin-bottom: 20px;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+/* --- Thống kê --- */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 15px 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.statCard i {
+  color: #d0a06f;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.statCard h3 {
+  color: #3e2c1c;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.statCard p {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* --- Divider + Quote --- */
+.divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #d0a06f, transparent);
+  margin: 25px 0 15px;
+}
+
+.quote {
+  font-style: italic;
+  color: #7a5732;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .swiper {
+    height: 300px;
+  }
+
+  .innerBox {
+    padding: 25px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

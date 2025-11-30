@@ -1,0 +1,33 @@
+.searchWrapper {
+  position: relative;
+  width: 380px;
+}
+
+.input {
+  width: 100%;
+  padding: 9.2px 40px 9.2px 14px; /* chừa khoảng bên phải cho icon */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: 0.3s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.input:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.2);
+}
+
+/* icon search */
+.icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #999;
+  pointer-events: none; /* không che click vào input */
+}

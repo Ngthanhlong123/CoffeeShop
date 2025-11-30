@@ -1,0 +1,164 @@
+.modalContainer {
+  width: 390px;
+  background: #ffffff;
+  border-radius: 14px;
+  animation: zoomIn 0.25s ease forwards;
+  font-family: "Inter", sans-serif;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.title {
+  margin-bottom: 18px;
+  font-size: 19px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d9d9d9;
+  display: flex;
+  align-items: center;
+}
+
+.title i {
+  font-size: 22px;
+  transform: translateY(-2px);
+  margin-left: 4px;
+  color: #217346; /* Excel green */
+}
+
+/* RADIO GROUP */
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.radioItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+  background: #fafafa;
+}
+
+.radioItem i {
+  font-size: 17px;
+  color: #217346;  /* Excel icon color */
+}
+
+.radioItem:hover {
+  background: #e5f2ec; /* pastel excel */
+  border-color: #aad7c1; /* nhạt */
+}
+
+.active {
+  background-color: #d9f0e4; /* nhạt hơn */
+  border: 1px solid #1b5a38; /* đậm Excel */
+  color: #1b5a38;
+  box-shadow: 0 2px 6px rgba(33, 115, 70, 0.25);
+}
+
+.active i {
+  color: #1b5a38;
+}
+
+/* FORM */
+.show {
+  max-height: 400px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.35s ease;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.hide {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.28s ease;
+  overflow: hidden;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.2s;
+  background: #fdfdfd;
+  font-size: 15px;
+}
+
+.formGroup input:focus {
+  border-color: #217346; /* Excel Green */
+  box-shadow: 0 0 6px rgba(33, 115, 70, 0.3);
+}
+
+/* BUTTONS */
+.actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancelBtn {
+  background: #e4e6eb;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.cancelBtn:hover {
+  background: #d1d3d8;
+}
+
+.printBtn {
+  background: #217346; /* Excel Primary */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.printBtn:hover {
+  background: #1b5a38; /* Darker Excel tone */
+  transform: translateY(-1px);
+}
+
+.printBtn i {
+  font-size: 16px;
+}

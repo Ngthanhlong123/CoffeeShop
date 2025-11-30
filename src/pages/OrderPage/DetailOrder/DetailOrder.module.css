@@ -1,0 +1,498 @@
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    color: #2b2b2b;
+}
+
+/* Tiêu đề chính */
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+
+    color: #3b2f2f;
+    text-align: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 16px;
+    margin: 0 12px 32px;
+}
+
+/* Icon giỏ hàng */
+.icon {
+    font-size: 28px;
+    color: #333;
+    margin-left: 6px;
+}
+
+/* Hai cột */
+.content {
+    display: flex;
+    flex-direction: row;
+}
+
+.leftColumn {
+    flex: 0.2;
+}
+
+.rightColumn {
+    flex: 0.8;
+}
+
+/* Card */
+.card {
+    background: #fff;
+}
+
+.leftCard {
+    padding: 20px 30px 20px 10px;
+
+}
+
+.rightCard {
+    border-left: 2px solid #eee;
+    padding: 20px 10px 20px 30px;
+    min-height: 400px;
+}
+
+/* Avatar + tên KH */
+.customerHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d3b48c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.infoCus {
+    text-align: left;
+    margin-left: 8px;
+}
+
+.customerID {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.customerID i {
+    color: #c47c38;
+}
+
+.customerName {
+    font-size: 18px;
+    font-weight: 600;
+    color: #3b2f2f;
+    margin-bottom: 4px;
+}
+
+.phone {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.phone i {
+    color: #c47c38;
+}
+
+/* Hạng khách hàng */
+.rank {
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #f3f3f3;
+    color: #333;
+    width: fit-content;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Các màu cho từng hạng */
+.normal {
+    background-color: #fff;
+    color: #333;
+}
+
+.silver {
+    background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+    color: #333;
+}
+
+.gold {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    color: #4a2a00;
+}
+
+.diamond {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    color: #002b5b;
+}
+
+/* Email */
+.email {
+    font-size: 13.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+}
+
+.email i {
+    color: #c47c38;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin: 16px 0;
+}
+
+/* Info group */
+.infoGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.label {
+    color: #777;
+    font-size: 13px;
+    text-align: left;
+}
+
+.value {
+    font-weight: 600;
+    color: #222;
+    text-align: left;
+}
+
+.wrapTopping {
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.valueHighlight {
+    color: #c47c38;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.statusSelect {
+    width: 160px;
+}
+
+/* Table */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.table th {
+    background: #2c2c2c;
+    color: #8e8e8e;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e5e5;
+    text-align: center !important;
+}
+
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e9ecef;
+    background-color: #fff;
+}
+
+.table tr {
+    border: 1px solid #ccc;
+}
+
+.table tr:hover {
+    background: #fafafa;
+    transition: 0.2s;
+}
+
+/* Khung cuộn cho bảng món */
+.tableScroll {
+    height: 250px;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+/* Thanh cuộn tùy chỉnh đẹp */
+.tableScroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tableScroll::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 8px;
+}
+
+/* Giữ header cố định khi scroll */
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+
+.sectionTitle {
+    font-size: 18px;
+    text-align: left;
+}
+
+.sectionTitle i {
+    margin-right: 6px;
+}
+
+.wrapImgProduct {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.wrapImgProduct img {
+    object-fit: cover;
+}
+
+/* Tổng tiền */
+.totalRow {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #3b2f2f;
+}
+
+.totalRow strong {
+    color: #d35400;
+    font-size: 22px;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btnPrimary,
+.btnSecondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btnSecondary {
+    background: #eee;
+    color: #333;
+}
+
+.btnSecondary:hover {
+    background: #ddd;
+}
+
+.btnPrimary {
+    background: linear-gradient(135deg, #8b4513, #d2691e);
+    color: #fff;
+}
+
+.btnPrimary:hover {
+    opacity: 0.9;
+}
+
+
+/* ======== STATUS COLORS ======== */
+
+.paidStatus {
+    --status-bg-selected: #28a745;
+    --status-bg-hover: #e8f8ec;
+    --status-text: #28a745;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.pendingStatus {
+    --status-bg-selected: #ff9800;
+    --status-bg-hover: #fff3e0;
+    --status-text: #ff9800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.cancelStatus {
+    --status-bg-selected: #dc3545;
+    --status-bg-hover: #fdecea;
+    --status-text: #dc3545;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* React Select wrapper */
+/* Wrapper */
+.mySelect {
+    width: 100%;
+}
+
+/* Control (ô đang hiển thị) */
+.mySelect__control {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    min-height: 42px;
+    cursor: pointer;
+    padding-left: 4px;
+}
+
+.mySelect__control:hover {
+    border-color: #888;
+}
+
+/* Menu dropdown */
+.mySelect__menu {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Option item */
+.mySelect__option {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Hover */
+.mySelect__option--is-focused {
+    background: #f2f2f2;
+}
+
+/* Selected */
+.mySelect__option--is-selected {
+    background: #e0e0e0;
+}
+
+/* Row (icon + label) */
+.optionRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* Icons */
+.paidIcon {
+    color: #28a745;
+}
+
+.pendingIcon {
+    color: #ff9800;
+}
+
+.cancelIcon {
+    color: #dc3545;
+}
+
+.gold {
+    width: 100px;
+    display: block;
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #f6e27a 0%, #ffd700 40%, #d4af37 100%);
+    color: #3b2f00;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.vip {
+    display: block;
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+    text-transform: uppercase;
+}
+
+.silver {
+    display: block;
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #D9D9D9, #C0C0C0);
+    color: #2b2b2b;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+}
+
+
+.noneLevel {
+    display: block;
+    padding: 6px 16px;
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #2c2c2c;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+}

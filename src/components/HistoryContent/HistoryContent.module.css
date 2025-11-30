@@ -1,0 +1,179 @@
+/* ===== modal layout ===== */
+.modalInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0; /* đảm bảo header sát top */
+  margin: 0;
+}
+
+/* ===== header ===== */
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* LEFT TITLE */
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2e2e2e;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.title i {
+  font-size: 18px;
+  color: #2c2c2c; /* xanh hiện đại */
+}
+
+/* RIGHT USER BOX */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f4f6;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+.right i {
+  color: #6b7280; /* grey icon */
+  font-size: 14px;
+}
+
+
+/* ===== wrapper (height cố định) ===== */
+.wrapper {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;                 /* BẮT BUỘC để scroll xuất hiện */
+}
+
+/* scroll area */
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;                 /* BẮT BUỘC */
+  padding-right: 4px;
+}
+
+.scrollArea::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollArea::-webkit-scrollbar-thumb {
+  background: #cfcfcf;
+  border-radius: 4px;
+}
+.scrollArea::-webkit-scrollbar-thumb:hover {
+  background: #bdbdbd;
+}
+
+/* ===== table ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead tr {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.table thead th {
+  padding: 10px;
+  font-weight: 600;
+  color: #8e8e8e;
+  text-align: center;
+}
+
+/* Row dạng card */
+.table tbody tr {
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table tbody td {
+  padding: 10px;
+  color: #333;
+}
+
+/* ===== trạng thái ===== */
+.statusPaid {
+  background: #e8ffed;
+  color: #0c7a0c;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== empty ===== */
+.emptyBox {
+  text-align: center;
+  padding: 40px 0;
+}
+.emptyImg {
+  width: 90px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+.emptyBox p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* ===== loading ===== */
+.loading {
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+  color: #666;
+}
+
+/* ===== footer ===== */
+.footer {
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  background: #fff;
+}
+
+.closeBtn {
+  background: #e5e7eb;
+  border: none;
+  padding: 8px 16px;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.closeBtn:hover {
+  background: #d5d7da;
+}

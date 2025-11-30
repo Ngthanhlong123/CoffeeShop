@@ -1,0 +1,226 @@
+/* === Theo mẫu bạn gửi === */
+
+.wrap {
+  max-width: 100%;
+  width: 350px;
+  border-radius: 16px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề + mô tả */
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0 14px;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Form 1 cột, khoảng cách đều */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* Mỗi field có label phía trên input */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 600;
+  text-align: left;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 4px;
+}
+
+/* Input / Select / Textarea chung  */
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+  color: #111827;
+}
+
+/* Đảm bảo <select> không bị style hệ thống quá khác */
+.input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+/* Hàng full (nếu cần dùng cho ghi chú) */
+.fieldFull {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Footer buttons phải nằm góc phải giống mẫu */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.btnGhost,
+.btnPrimary {
+  min-width: 110px;
+  font-size: 15px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Nút Hủy */
+.btnGhost {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #555;
+}
+
+.btnGhost:hover {
+  background: #f7f7f7;
+  border-color: #bbb;
+  color: #222;
+  transform: translateY(-1px);
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* Nút Lưu */
+.btnPrimary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #1f75fe, #4dabf7);
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+}
+
+/* Gợi ý/ghi chú cuối form (nếu dùng) */
+.note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.contentNote {
+  font-size: 12px;
+  color: #6b7280;
+  margin-left: 30px;
+  margin-top: 6px;
+}
+
+.wrapInput{
+  display: flex;
+  align-items: center;
+}
+
+.btnReset {
+  width: fit-content;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #4c6ef5, #5f85ff);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  box-shadow: 0 3px 10px rgba(76, 110, 245, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btnReset:hover {
+  background: linear-gradient(135deg, #3b5bdb, #4c6ef5);
+  box-shadow: 0 5px 14px rgba(76, 110, 245, 0.35);
+  transform: translateY(-2px);
+}
+
+.btnReset:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(76, 110, 245, 0.2);
+}
+
+/* Icon animation */
+.btnReset i {
+  margin-left: 4px;
+  transform: translateY(1px);
+  transition: transform 0.25s ease;
+}
+
+.btnReset:hover i {
+  transform: translate(4px, 1px);
+}
+
+.rs__img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.rs__select {
+    margin-top: 6px;
+}
+
+.rs__select * {
+    cursor: pointer !important;
+}

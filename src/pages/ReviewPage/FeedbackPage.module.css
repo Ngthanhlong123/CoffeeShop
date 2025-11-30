@@ -1,0 +1,236 @@
+.wrapper {
+    padding: 20px;
+    background: #f5f5f5;
+    min-height: calc(100vh - 80px);
+}
+
+.wrapTop {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Table style */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.table th,
+.table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table th {
+    background: #2c2c2c;
+    font-weight: 600;
+    color: #8e8e8e;
+}
+
+.table tr:hover {
+    background: #f8f9fa;
+}
+
+/* Hình ảnh */
+.thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Trạng thái */
+.active {
+    padding: 4px 8px;
+    background: #d3f9d8;
+    color: #2b8a3e;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.inactive {
+    padding: 4px 8px;
+    background: #ffe3e3;
+    color: #c92a2a;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ==== BOX CHUNG ==== */
+.userBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+/* ép text được xuống dòng */
+  white-space: normal;
+  word-wrap: break-word;
+  word-break: break-word;
+
+  /* giới hạn chiều rộng */
+  max-width: 200px;
+}
+
+.userAvatar img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eaeaea;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.userName,
+.userPhone,
+.userEmail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333;
+  text-align: left;
+}
+
+.userName i {
+  color: #222;
+}
+
+.userPhone i {
+  color: #28a745; /* xanh phone */
+}
+
+.userEmail i {
+  color: #ff7f50; /* màu cam nhạt */
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+
+
+/* ==== MON (MÓN ĂN) ==== */
+
+.monBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* ép text được xuống dòng */
+  white-space: normal;
+  word-wrap: break-word;
+  word-break: break-word;
+
+  max-width: 160px;
+}
+
+.monImg img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.monInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monId,
+.monName,
+.monPrice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+  text-align: left;
+}
+
+.monId i,
+.monName i,
+.monPrice i {
+  font-size: 13px;
+  color: #a67c00; /* màu vàng đồng coin */
+}
+
+.monName {
+  font-weight: 600;
+}
+
+.monPrice {
+  font-weight: 700;
+  color: #d98324; /* màu tiền xu */
+}
+
+.stars{
+  text-align: center;
+}
+
+.cmt {
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dateFilter {
+  padding: 2px 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+.dateFilter:hover {
+  border-color: #888;
+  background-color: #fafafa;
+}
+
+.dateFilter:focus {
+  border-color: #2c2c2c;
+  box-shadow: 0 0 0 2px rgba(44, 44, 44, 0.15);
+}
+
+.dateFilter::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+  cursor: pointer;
+}
+
+.dateGroup label{
+  margin-right: 8px;
+}

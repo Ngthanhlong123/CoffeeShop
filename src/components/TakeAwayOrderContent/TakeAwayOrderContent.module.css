@@ -1,0 +1,811 @@
+/* ============================= */
+/* GRID CONTAINER 3 CỘT GIỮ NGUYÊN */
+/* ============================= */
+.container {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* ============================= */
+/* LEFT PANEL - MENU */
+/* ============================= */
+
+.menuTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.menuPanel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 0 10px;
+    /* 🔥 Quan trọng */
+
+    /* 🔥 Quan trọng - cuộn dọc */
+}
+
+.menuPanel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.menuPanel::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.menuPanel::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+.menuHeader {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* Search input */
+.search {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.search::placeholder {
+    color: #999;
+}
+
+/* Filter select */
+.filter {
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* ============================= */
+/* MENU GRID (SẢN PHẨM) */
+/* ============================= */
+.menuGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    overflow-y: auto;
+    max-height: 500px;
+    padding: 10px 10px 0 10px;
+}
+
+/* Thanh cuộn đẹp */
+.menuGrid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.menuGrid::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.menuGrid::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d0d0d0, #bdbdbd);
+    border-radius: 10px;
+}
+
+.menuGrid::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #bdbdbd, #a0a0a0);
+}
+
+/* CARD ITEM */
+.card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.25s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.7s ease !important;
+}
+
+/* ============================= */
+/* CARD ĐƯỢC CHỌN */
+/* ============================= */
+
+/* CARD CHUNG */
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.7s ease;
+}
+
+/* HOVER NHẸ – KHÔNG OVERRIDE SCALE */
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* TRẠNG THÁI BAN ĐẦU KHI CHỌN */
+.activeCard {
+    position: relative;
+    border: 2px solid #2196f3;
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.25);
+    opacity: 0.6;
+    transform: scale(0.92);
+    z-index: 2;
+    transition: all 0.7s ease;
+}
+
+/* ICON CHECK – TRẠNG THÁI BAN ĐẦU */
+.activeCard::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    background: #2196f3;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.7s ease;
+}
+
+/* KHI ACTIVE HOÀN TOÀN → ANIMATION */
+.animate {
+    opacity: 1 !important;
+    transform: scale(1.04) !important;
+}
+
+.animate::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Product image */
+.card img {
+    width: 100%;
+    height: 130px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+/* Info section */
+.cardInfo h4 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.cardInfo p {
+    font-size: 14px;
+    color: #e67e22;
+    font-weight: 600;
+}
+
+/* Choose button */
+.btnChoose {
+    margin-top: 10px;
+    background: #0ea75a;
+    padding: 8px;
+    color: #fff;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btnChoose:hover {
+    background: #08753f;
+}
+
+/* ============================= */
+/* CENTER OPTION PANEL */
+/* ============================= */
+.optionPanel {
+    background: #fff;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.optionPanel h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.optSection {
+    margin-bottom: 20px;
+}
+
+.optSection h4 {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* SIZE BUTTON GROUP */
+.sizeGroup {
+    display: flex;
+    gap: 10px;
+}
+
+/* SIZE BUTTON — TRẠNG THÁI CHUNG */
+.sizeBtn,
+.sizeBtnActive {
+    padding: 9px 16px;
+    border-radius: 22px;
+    border: 2px solid #ccc;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 100px;
+    transition: all 0.35s ease;
+    /* 🔥 mượt hơn */
+    transform: scale(1);
+}
+
+/* HOVER NHẸ */
+.sizeBtn:hover {
+    background: #f3f3f3;
+    transform: scale(1.05);
+}
+
+/* ACTIVE — CÓ HIỆU ỨNG SCALE + GLOW */
+.sizeBtnActive {
+    background: #2196f3;
+    border-color: #2196f3;
+    color: #fff;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.35);
+}
+
+
+/* TOPPING LIST */
+.toppingList {
+    display: flex;
+    flex-wrap: wrap;
+    /* Cho phép xuống dòng khi dài */
+    gap: 8px 12px;
+    /* Khoảng cách giữa các item */
+}
+
+.toppingList label {
+    font-size: 13px;
+    /* Giảm font size */
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    /* Không xuống dòng bên trong */
+    max-width: fit-content;
+    /* Chiều rộng đúng theo nội dung */
+    background: #f8f8f8;
+    /* Nhẹ nhàng */
+    padding: 8px 6px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.toppingList label input {
+    margin-right: 6px;
+}
+
+
+/* Add to cart button */
+.btnAddToCart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 14px;
+
+    background: #ffffff;
+    border: 2px solid #2196f3;
+    color: #2196f3;
+    font-weight: 700;
+
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+
+    transition: all 0.25s ease;
+}
+
+.btnAddToCart:hover {
+    background: #2196f3;
+    color: #fff;
+}
+
+.btnAddToCart i {
+    transition: transform 0.25s ease;
+}
+
+.btnAddToCart:hover i {
+    transform: translateX(5px);
+}
+
+
+/* ============================= */
+/* RIGHT CART PANEL */
+/* ============================= */
+/* CART ITEM */
+.wrapCart {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.cartItem {
+    position: relative;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+
+}
+
+/* ẢNH MÓN */
+.cartImgWrap img {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* INFO */
+.cartInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cartName {
+    font-weight: 600;
+    font-size: 15px;
+    color: #222;
+}
+
+.sub {
+    font-size: 13px;
+    color: #666;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* GHI CHÚ */
+.noteCart {
+    font-size: 12.5px;
+    background: #fff7d6;
+    border-left: 3px solid #f4c542;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #6b5500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* QUANTITY */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.actions span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* PRICE */
+.priceWrap {
+    min-width: 70px;
+    text-align: right;
+}
+
+.price {
+    color: #d35400;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.cartPanel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* Nút thanh toán */
+.btnCreate {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+}
+
+.btnCreate i {
+    font-size: 18px;
+}
+
+.btnCreate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(34, 197, 94, 0.45);
+}
+
+.btnCreate:active {
+    transform: translateY(1px);
+}
+
+
+/* Nút thanh toán */
+.btnPay {
+    width: 100%;
+    padding: 14px;
+    background: #2ecc71;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    display: block;
+    margin-top: 10px;
+
+}
+
+.btnPay:hover {
+    background: #27ae60;
+}
+
+.btnCancel {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ffe5e5;
+    color: #d9534f;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 10px;
+    display: block;
+}
+
+.btnCancel:hover {
+    background: #ffbcbc;
+    /* hover đậm hơn */
+}
+
+.btnCancel:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Trạng thái disable */
+.disabled {
+    background: #bdbdbd !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+    box-shadow: none !important;
+}
+
+.total {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 16px;
+    text-align: right;
+}
+
+.total b {
+    font-size: 20px;
+    color: #16a34a; /* xanh lá nổi bật */
+    font-weight: 700;
+}
+
+.btnSubmit {
+    width: 100%;
+    padding: 12px;
+    background: #d35400;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+.btnSubmit:hover {
+    background: #b84300;
+}
+
+/* Ô nhập ghi chú */
+.noteInput {
+    width: 100%;
+    min-height: 70px;
+    resize: none;
+    /* không cho kéo giãn */
+
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+    background: #fafafa;
+}
+
+.noteInput:focus {
+    border-color: #2196f3;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(33, 150, 243, 0.25);
+}
+
+/* Khu vực topping */
+.toppingSection {
+    height: 280px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.toppingSection h4 {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    padding: 6px 0;
+    z-index: 10;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 12px;
+}
+
+/* Thanh cuộn đẹp */
+.toppingSection::-webkit-scrollbar {
+    width: 8px;
+}
+
+.toppingSection::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.toppingSection::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d0d0d0, #bdbdbd);
+    border-radius: 10px;
+}
+
+.toppingSection::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #bdbdbd, #a0a0a0);
+}
+
+/* ===================== */
+/* TRẠNG THÁI MÓN        */
+/* ===================== */
+
+.statusOn {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f8f33;
+    background: #e7f8ec;
+    border-radius: 8px;
+}
+
+.statusOff {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d53030;
+    background: #fdeaea;
+    border-radius: 8px;
+}
+
+/* ===================== */
+/* MÔ TẢ 2 DÒNG ELLIPSIS */
+/* ===================== */
+.desc {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    width: 100%;
+    white-space: normal !important;
+    /* QUAN TRỌNG */
+}
+
+.descBox label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #444;
+}
+
+.descBox p {
+    font-size: 12px;
+    color: #555;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+/* Nút xoá góc phải */
+.removeTopBtn {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #ffe6e6;
+    color: #d32f2f;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.removeTopBtn:hover {
+    background: #ffbcbc;
+}
+
+.noProduct {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: rgba(0, 0, 0, 0.03);
+    /* overlay */
+    backdrop-filter: blur(3px);
+    /* làm mờ nền */
+    border-radius: 12px;
+
+    color: #444;
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.noProduct i {
+    font-size: 42px;
+    opacity: 0.9;
+}
+
+
+.noProduct:hover i {
+    transform: scale(1.08);
+}
+
+.fadeInBox {
+    animation: fadeUp 0.35s ease forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.disabledCard {
+    opacity: 0.45;
+    filter: grayscale(70%);
+    cursor: not-allowed;
+}
+
+/* Topping đã ngưng bán */
+.toppingDisabled {
+    opacity: 0.5;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Tag nhỏ bên cạnh */
+.toppingTagOff {
+    margin-left: 6px;
+    color: #dc2626; /* đỏ */
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toppingTagOff i {
+    font-size: 12px;
+}

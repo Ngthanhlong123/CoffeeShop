@@ -1,0 +1,26 @@
+/* overlay + spinner */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.loader {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 4px solid #fff; border-top-color: transparent;
+  animation: spin .8s linear infinite;
+}
+.text { color: #fff; font-weight: 600; letter-spacing: .3px; user-select: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* phần dim */
+.dimContent {
+  pointer-events: none;
+  filter: blur(0.5px);
+  opacity: .96;
+}

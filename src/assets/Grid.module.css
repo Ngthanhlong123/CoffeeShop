@@ -1,0 +1,48 @@
+/* Container chính */
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Row có gutter (mặc định) */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+/* Row không có gutter */
+.row-no-gutter{
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Col có gutter (mặc định) */
+.col {
+  padding-left: 8px;
+  padding-right: 8px;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+/* Col không có gutter */
+.col-no-gutter{
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Các col theo tỷ lệ 12 */
+.col-1 { flex-basis: calc(100% / 12 * 1); max-width: calc(100% / 12 * 1); }
+.col-2 { flex-basis: calc(100% / 12 * 2); max-width: calc(100% / 12 * 2); }
+.col-2-4 { flex-basis: calc(100% / 12 * 2.4); max-width: calc(100% / 12 * 2.4); }
+.col-3 { flex-basis: calc(100% / 12 * 3); max-width: calc(100% / 12 * 3); }
+.col-4 { flex-basis: calc(100% / 12 * 4); max-width: calc(100% / 12 * 4); }
+.col-5 { flex-basis: calc(100% / 12 * 5); max-width: calc(100% / 12 * 5); }
+.col-6 { flex-basis: calc(100% / 12 * 6); max-width: calc(100% / 12 * 6); }
+.col-7 { flex-basis: calc(100% / 12 * 7); max-width: calc(100% / 12 * 7); }
+.col-8 { flex-basis: calc(100% / 12 * 8); max-width: calc(100% / 12 * 8); }
+.col-9 { flex-basis: calc(100% / 12 * 9); max-width: calc(100% / 12 * 9); }
+.col-10 { flex-basis: calc(100% / 12 * 10); max-width: calc(100% / 12 * 10); }
+.col-11 { flex-basis: calc(100% / 12 * 11); max-width: calc(100% / 12 * 11); }
+.col-12 { flex-basis: calc(100% / 12 * 12); max-width: calc(100% / 12 * 12); }

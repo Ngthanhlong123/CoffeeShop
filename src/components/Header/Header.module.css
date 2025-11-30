@@ -1,0 +1,323 @@
+/**************************************************
+ *  HEADER WRAPPER
+ **************************************************/
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: #fff;
+  color: #333;
+  white-space: nowrap;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+/**************************************************
+ *  BREADCRUMB
+ **************************************************/
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.breadcrumb i {
+  margin-right: 8px;
+  font-size: 18px;
+  color: #4b5563;
+}
+
+.separator {
+  margin: 0 8px;
+  color: #9ca3af;
+}
+
+.page {
+  color: #111827;
+  font-weight: 600;
+}
+
+
+/**************************************************
+ *  SEARCH BOX
+ **************************************************/
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+  height: 40px;
+  padding: 0 16px 0 44px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: .25s ease;
+}
+
+.searchBox:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, .15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+.searchBox:focus-within {
+  background: #fff;
+  border-color: #2c2c2c;
+  box-shadow: 0 0 0 3px rgba(44, 44, 44, .25);
+  transform: translateY(-1px);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  font-size: 16px;
+  color: #999;
+  pointer-events: none;
+  transition: .25s ease;
+}
+
+.searchBox:focus-within .searchIcon {
+  color: #2c2c2c;
+  transform: scale(1.1);
+}
+
+.searchInput {
+  all: unset;
+  width: 100%;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.searchInput::placeholder {
+  color: #aaa;
+  transition: .25s ease;
+}
+
+.searchBox:focus-within .searchInput::placeholder {
+  color: #ccc;
+}
+
+
+/**************************************************
+ *  GENERIC ICON BUTTON
+ **************************************************/
+.iconBtn {
+  position: relative;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 42px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff !important;
+  color: inherit;
+  border: 1px solid #ccc;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+  transition: .18s ease;
+}
+
+.iconBtn i{
+  margin: 0;
+}
+
+.iconBtn:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: 0 8px 18px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.iconBtn i {
+  font-size: 15px !important;
+}
+
+
+/**************************************************
+ *  BADGE
+ **************************************************/
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--badge-bg, linear-gradient(135deg, #ff5f6d, #d63031));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+
+/**************************************************
+ *  USER AREA
+ **************************************************/
+.user {
+  position: relative;
+}
+
+.user:hover .dropdown{
+  display: block;
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+  transition: .18s ease;
+}
+
+.userBtn:hover {
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: 0 8px 18px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.wrapAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ccc;
+}
+
+.wrapAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wrapInfo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.userRole {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #155724;
+  text-transform: capitalize;
+}
+
+.chev {
+  font-size: 12px;
+  transition: .18s ease;
+  color: color-mix(in srgb, currentColor 60%, #9aa0a6);
+}
+
+.userBtn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+
+/**************************************************
+ *  DROPDOWN MENU
+ **************************************************/
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  animation: pop .7s ease;
+  display: none;
+}
+
+.dropdown::before{
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 20px;
+  top: -15px;
+  left: 0;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropItem {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: .15s ease;
+}
+
+.dropItem i {
+  color: color-mix(in srgb, currentColor 60%, #9aa0a6);
+}
+
+.dropItem:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.dropDivider {
+  height: 1px;
+  margin: 6px 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.logout,
+.logout i {
+  color: color-mix(in srgb, #ff6b6b 80%, currentColor 20%);
+}
+
+.btnBooking{
+  width: auto;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+  border: 1px solid #ccc;
+}

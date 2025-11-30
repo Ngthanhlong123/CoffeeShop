@@ -1,0 +1,58 @@
+.btnAction {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+  width: 42px;
+  height: 40px;
+  border-radius: 12px;
+  color: #333;
+  background: color-mix(in srgb, transparent 92%, currentColor 8%);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.btnAction:hover {
+  transform: translateY(-2px);
+}
+
+.btnAction:active {
+  transform: scale(0.96);
+}
+
+
+.btnAction:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  box-shadow: 0 8px 18px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.btnAction i {
+  font-size: 15px;
+}
+
+.btnAdd {
+  background: linear-gradient(135deg,
+      #6f7684 0%,
+      #545c68 55%,
+      #434a55 100%) !important;
+  border: 1px solid #3a414c !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(67, 74, 85, 0.28);
+}
+
+.btnAdd:hover {
+  box-shadow: 0 10px 22px rgba(67, 74, 85, 0.36);
+  transform: translateY(-1px);
+}
+
+.icon {
+  font-weight: 600;
+  font-size: 20px;
+  margin-right: 4px;
+}

@@ -1,0 +1,128 @@
+.wrapper {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: calc(100vh - 80px);
+}
+
+.wrapTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.wrapOption{
+    padding: 0 16px;
+}
+
+.wrapOption i{
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.wrapOption label{
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+    margin: 0 8px 0 4px;
+}
+
+
+/* Hai bảng cùng một hàng */
+.gridTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 2 cột cân nhau */
+  gap: 20px;
+}
+
+/* Card section cho mỗi bảng */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  background: #fafafa;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Table style */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.table th {
+  background: #2c2c2c;
+  font-weight: 600;
+  color: #8e8e8e;
+}
+
+.table tr:hover {
+  background: #f8f9fa;
+}
+
+/* Trạng thái */
+.active {
+    padding: 4px 8px;
+    background: #d3f9d8;
+    color: #2b8a3e;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.inactive {
+    padding: 4px 8px;
+    background: #ffe3e3;
+    color: #c92a2a;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btnAdd {
+  background-image: linear-gradient(#f7f8fa, #e7e9ec);
+  border-color: #adb1b8 #a2a6ac #8d9096;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 3px;
+  box-shadow: rgba(255, 255, 255, .6) 0 1px 0 inset;
+  color: #0f1111 !important;
+  cursor: pointer;
+  width: fit-content;
+}
+
