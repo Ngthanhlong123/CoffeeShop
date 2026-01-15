@@ -6,6 +6,7 @@
     grid-template-columns: 2fr 1.2fr 1fr;
     gap: 20px;
     width: 100%;
+    height: 90%;
 }
 
 
@@ -65,16 +66,8 @@
     color: #999;
 }
 
-/* Filter select */
-.filter {
-    padding: 9px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-}
 
-/* ============================= */
 /* MENU GRID (SẢN PHẨM) */
-/* ============================= */
 .menuGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -82,6 +75,7 @@
     overflow-y: auto;
     max-height: 500px;
     padding: 10px 10px 0 10px;
+    min-height: 500px;
 }
 
 /* Thanh cuộn đẹp */
@@ -116,6 +110,7 @@
     flex-direction: column;
     justify-content: space-between;
     transition: all 0.7s ease !important;
+    height: 300px;
 }
 
 /* ============================= */

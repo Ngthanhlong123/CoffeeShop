@@ -38,10 +38,33 @@ const DetailOrder = ({ data, onSave, onClose }) => {
         }
     ];
 
+    const progressOptions = [
+        {
+            value: "HOAN_THANH",  
+            label: (
+                <div className={styles.optionRow}>
+                    <i className={`fa-solid fa-circle-check ${styles.paidIcon}`}></i>
+                    <span>Hoàn thành</span>
+                </div>
+            )
+        },
+        {
+            value: "DANG_CHUAN_BI", 
+            label: (
+                <div className={styles.optionRow}>
+                    <i className={`fa-solid fa-clock ${styles.pendingIcon}`}></i>
+                    <span>Đang chuẩn bị</span>
+                </div>
+            )
+        }
+    ];
+
+
     const [khachhang, setKhachHang] = useState({});
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [trangThaiMoi, setTrangThaiMoi] = useState(data.trangthai);
+    const [trangThaiMoi, setTrangThaiMoi] = useState(data.trangthaithanhtoan);
+    const [tiendo, setTiendo] = useState(data.tiendo);
 
     useEffect(() => {
         setLoading(true);
@@ -62,26 +85,31 @@ const DetailOrder = ({ data, onSave, onClose }) => {
     }, [data.id_khachhang, data.id_donhang]);
 
     const handleLuuTrangThai = () => {
-        if (trangThaiMoi === data.trangthai) {
-            alert("Trạng thái chưa thay đổi!");
+        if (trangThaiMoi === data.trangthai && tiendo === data.tiendo) {
+            alert("chưa có thay đổi!");
             return;
         }
-        if (!confirm("Bạn có chắc muốn cập nhật trạng thái đơn hàng này không?")) return;
+
+        if (!confirm("Bạn có chắc muốn cập nhật đơn hàng này không?")) return;
 
         fetch(`${SUPABASE_URL}/rest/v1/donhang?id_donhang=eq.${data.id_donhang}`, {
             method: "PATCH",
             headers: { ...SUPABASE_HEADERS, "Content-Type": "application/json" },
-            body: JSON.stringify({ trangthai: trangThaiMoi }),
+            body: JSON.stringify
+                ({
+                    trangthai: trangThaiMoi,
+                    tiendo: tiendo
+                }),
         })
             .then((res) => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                alert("Cập nhật trạng thái thành công!");
+                alert("Cập nhật đơn hàng thành công!");
                 onSave?.();
                 onClose?.();
             })
             .catch((err) => {
-                console.error("Lỗi cập nhật trạng thái:", err);
-                alert("Không thể cập nhật trạng thái đơn hàng!");
+                console.error("Lỗi cập nhật đơn hàng:", err);
+                alert("Lỗi không thể cập nhật đơn hàng!");
             });
     };
 
@@ -115,16 +143,16 @@ const DetailOrder = ({ data, onSave, onClose }) => {
                                 <p className={styles.email}>
                                     <i className="fa-solid fa-envelope"></i> {khachhang.email || ".......@gmail.com"}
                                 </p>
-                                
+
                                 {khachhang?.hangthanhvien && (
                                     <div
                                         className={`${styles.rank} ${khachhang.hangthanhvien === "VIP"
-                                                ? styles.vip
-                                                : khachhang.hangthanhvien === "Gold"
-                                                    ? styles.gold
-                                                    : khachhang.hangthanhvien === "Silver"
-                                                        ? styles.silver
-                                                        : styles.noneLevel // Thuong
+                                            ? styles.vip
+                                            : khachhang.hangthanhvien === "Gold"
+                                                ? styles.gold
+                                                : khachhang.hangthanhvien === "Silver"
+                                                    ? styles.silver
+                                                    : styles.noneLevel // Thuong
                                             }`}
                                     >
                                         Hạng:{" "}
@@ -155,8 +183,26 @@ const DetailOrder = ({ data, onSave, onClose }) => {
                                 <span className={styles.label}>Ngày tạo:</span>
                                 <span className={styles.value}>{formatDateTimeVN(data.thoigian)}</span>
                             </div>
+
                             <div className={styles.infoRow}>
-                                <span className={styles.label}>Trạng thái:</span>
+                                <span className={styles.label}>Tiến độ đơn hàng:</span>
+
+                                <div style={{ width: 240 }}>
+                                    <Select
+                                        className={styles.mySelect}
+                                        classNamePrefix="mySelect"
+                                        options={progressOptions}
+                                        defaultValue={progressOptions.find(o => o.value === data.tiendo)}
+                                        onChange={(opt) => {
+                                            if (!opt?.value) return;
+                                            setTiendo(opt.value);
+                                        }}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className={styles.infoRow}>
+                                <span className={styles.label}>Trạng thái thanh toán:</span>
 
                                 <div style={{ width: 240 }}>
                                     <Select
@@ -164,7 +210,10 @@ const DetailOrder = ({ data, onSave, onClose }) => {
                                         classNamePrefix="mySelect"
                                         options={statusOptions}
                                         defaultValue={statusOptions.find(o => o.value === data.trangthai)}
-                                        onChange={(opt) => setTrangThaiMoi(opt.value)}
+                                        onChange={(opt) => {
+                                            if (!opt?.value) return;
+                                            setTrangThaiMoi(opt.value);
+                                        }}
                                     />
                                 </div>
                             </div>

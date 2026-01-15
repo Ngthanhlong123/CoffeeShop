@@ -73,6 +73,24 @@ const OrderPage = () => {
                     <span>Đã hủy</span>
                 </div>
             ),
+        },
+        {
+            value: "HOAN_THANH",
+            label: (
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <i className="fa-solid fa-circle-check" style={{ color: "#16a34a" }}></i>
+                    <span>Đã hoàn thành</span>
+                </div>
+            ),
+        },
+        {
+            value: "DANG_CHUAN_BI",
+            label: (
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <i className="fa-solid fa-clock" style={{ color: "#f59e0b" }}></i>
+                    <span>Đang chuẩn bị</span>
+                </div>
+            ),
         }
     ];
 
@@ -104,11 +122,13 @@ const OrderPage = () => {
             !term ||
             p.id_donhang.toString().includes(term) ||
             p.trangthai?.toLowerCase().includes(term) ||
+            p.tiendo?.toLowerCase().includes(term) ||
             p.loaidon?.toLowerCase().includes(term);
 
         const matchStatus =
             filterCategory === "" ||
             p.loaidon === filterCategory ||
+            p.tiendo === filterCategory ||
             p.trangthai === filterCategory;
 
         if (!matchStatus) return false;
@@ -165,9 +185,10 @@ const OrderPage = () => {
                                 <th >ID_Khách_Hàng</th>
                                 <th >ID_Bàn</th>
                                 <th >Thời gian</th>
-                                <th >Trạng thái</th>
+                                <th >Tiến độ</th>
                                 <th >Tổng tiền</th>
-                                <th >Hình thức bán</th>
+                                <th >Hình thức bán</th> 
+                                <th >Trạng thái</th>
                                 <th >Hành động</th>
                             </tr>
                         </thead>
@@ -188,13 +209,21 @@ const OrderPage = () => {
                                         <td>
                                             <span
                                                 style={{ width: 'auto' }}
-                                                className={p.trangthai === "DA_THANH_TOAN" ? styles.active : p.trangthai === "CHUA_THANH_TOAN" ? styles.pending : styles.inactive}
+                                                className={p.tiendo === "HOAN_THANH" ? styles.active : styles.pending}
                                             >
-                                                {p.trangthai}
+                                                {p.tiendo === "DANG_CHUAN_BI" ? "Đang chuẩn bị" : p.tiendo === "HOAN_THANH" ? "Đã hoàn thành" : p.tiendo}
                                             </span>
                                         </td>
                                         <td>{formatMoney(p.tongtien)}</td>
                                         <td>{p.loaidon === "MANG_VE" ? "Đơn mang về" : "Đơn tại quán"}</td>
+                                        <td>
+                                            <span
+                                                style={{ width: 'auto' }}
+                                                className={p.trangthai === "DA_THANH_TOAN" ? styles.active : p.trangthai === "CHUA_THANH_TOAN" ? styles.pending : styles.inactive}
+                                            >
+                                                {p.trangthai === "DA_THANH_TOAN" ? "Đã thanh toán" : p.trangthai === "CHUA_THANH_TOAN" ? "Chưa thanh toán" : "Đã hủy"}
+                                            </span>
+                                        </td>
                                         <td>
                                             <div className={styles.actions}>
                                                 <BtnAction

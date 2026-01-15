@@ -11,12 +11,16 @@ import { Loading, Dimmer } from "../../components/Loading/Loading";
 
 function Dashboard() {
     const [activeChart, setActiveChart] = useState("weekly");
-    const [orders, setOrders] = useState([]);
     const [staffToday, setStaffToday] = useState([]);
     const [topProducts, setTopProducts] = useState([]);
     const [topLikes, setTopLikes] = useState([]);
     const [dashboard, setDashboard] = useState(null);
     const [loading, setloading] = useState(false);
+
+    const [orders, setOrders] = useState([]);
+    const paidOrders = orders.filter(
+        (o) => o.trangthai === "DA_THANH_TOAN"
+    );
 
     useEffect(() => {
         setloading(true);
@@ -94,11 +98,11 @@ function Dashboard() {
 
 
     function groupByWeekday(orders) {
-        // 1️⃣ 7 ngày trong tuần (Mon → Sun)
+        // 7 ngày trong tuần (Mon → Sun)
         const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
         const result = Object.fromEntries(days.map(d => [d, 0]));
 
-        // 2️⃣ Lấy mốc đầu tuần (Monday)
+        // Lấy mốc đầu tuần (Monday)
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
@@ -107,7 +111,7 @@ function Dashboard() {
         const offsetToMonday = (weekday + 6) % 7; // chuyển Sunday=6
         startOfWeek.setDate(today.getDate() - offsetToMonday);
 
-        // 3️⃣ Duyệt từng đơn
+        // Duyệt từng đơn
         for (const order of orders) {
             const d = new Date(order.thoigian);
             if (isNaN(d.getTime())) continue;
@@ -170,9 +174,9 @@ function Dashboard() {
         }));
     }
 
-    const resultDay = groupByTimeOfDay(orders)
-    const resultWeek = groupByWeekday(orders)
-    const resultMonth = groupByWeekOfMonth(orders)
+    const resultDay = groupByTimeOfDay(paidOrders)
+    const resultWeek = groupByWeekday(paidOrders)
+    const resultMonth = groupByWeekOfMonth(paidOrders)
 
     const chenhlechHomNay =
         (dashboard?.thu_nhap_hom_nay || 0) - (dashboard?.thu_nhap_hom_qua || 0);

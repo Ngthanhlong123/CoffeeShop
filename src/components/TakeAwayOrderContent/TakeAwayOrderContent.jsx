@@ -7,9 +7,6 @@ import { Loading, Dimmer } from "../Loading/Loading";
 
 export default function TakeAwayOrderContent() {
 
-    // ==========================
-    //  STATE CHÍNH
-    // ==========================
     const [loading, setLoading] = useState(false);
     const [mon, setMon] = useState([]);
     const [topping, setTopping] = useState([]);
@@ -18,14 +15,12 @@ export default function TakeAwayOrderContent() {
     const [selectedSize, setSelectedSize] = useState("S");
     const [selectedToppings, setSelectedToppings] = useState([]);
     const [noteForItem, setNoteForItem] = useState("");
-
     const [cart, setCart] = useState([]);
-
     const [createdOrderId, setCreatedOrderId] = useState(null);
     const [orderStatus, setOrderStatus] = useState(null);
-
     const [qrContent, setQrContent] = useState("");
     const [openQRModal, setOpenQRModal] = useState(false);
+    const [searchValue, setSearchValue] = useState("");
 
     const TRANG_THAI = {
         CHUA_THANH_TOAN: "CHUA_THANH_TOAN",
@@ -33,10 +28,6 @@ export default function TakeAwayOrderContent() {
         DA_HUY: "DA_HUY"
     };
 
-
-    // ==========================
-    //  LOAD MENU SONG SONG
-    // ==========================
     useEffect(() => {
         const loadData = async () => {
             try {
@@ -69,9 +60,7 @@ export default function TakeAwayOrderContent() {
     }, []);
 
 
-    // ==========================
     //  XỬ LÝ MÓN & GIỎ HÀNG
-    // ==========================
     const handleSelectMon = (item) => {
         setSelectedMon(item);
         setSelectedSize("S");      // default size khi chọn món
@@ -228,7 +217,6 @@ export default function TakeAwayOrderContent() {
         }
     };
 
-
     // ==========================
     //  THANH TOÁN
     // ==========================
@@ -270,6 +258,13 @@ export default function TakeAwayOrderContent() {
             alert("Lỗi thanh toán!");
         }
     };
+
+    const monSearch = mon.filter((m) => {
+        return (
+            m.tenmon.toLowerCase().includes(searchValue.toLowerCase()) ||
+            m.id_mon.toString().includes(searchValue)
+        );
+    });
 
     return (
         <>
@@ -324,17 +319,16 @@ export default function TakeAwayOrderContent() {
                             <span>Thực đơn</span>
                         </div>
                         <div className={styles.menuHeader}>
-                            <input className={styles.search} placeholder="Tìm món..." />
-                            <select className={styles.filter}>
-                                <option>Tất cả loại</option>
-                                <option>Cà phê</option>
-                                <option>Trà sữa</option>
-                                <option>Đá xay</option>
-                            </select>
+                            <input
+                                className={styles.search}
+                                placeholder="Tìm món..."
+                                value={searchValue}
+                                onChange={(e) => setSearchValue(e.target.value)}
+                            />
                         </div>
 
                         <div className={styles.menuGrid}>
-                            {mon.map((i) => {
+                            {monSearch.map((i) => {
                                 const isActive = selectedMon?.id_mon === i.id_mon;
 
                                 return (
